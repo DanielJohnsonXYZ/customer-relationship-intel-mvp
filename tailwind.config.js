@@ -7,13 +7,28 @@ export default {
     theme: {
         extend: {
             colors: {
-                background: "#050507",
-                card: "rgba(255, 255, 255, 0.03)",
-                primary: "#8b5cf6",
-                secondary: "#3b82f6",
-                risk: "#ef4444",
-                success: "#22c55e",
-            }
+                background: '#0a0a0a',
+                foreground: '#ffffff',
+                primary: {
+                    DEFAULT: '#3b82f6',
+                    foreground: '#ffffff',
+                },
+                secondary: {
+                    DEFAULT: '#1e293b',
+                    foreground: '#ffffff',
+                },
+                accent: {
+                    DEFAULT: '#8b5cf6',
+                    foreground: '#ffffff',
+                },
+                muted: {
+                    DEFAULT: '#1f2937',
+                    foreground: '#9ca3af',
+                },
+            },
+            fontFamily: {
+                sans: ['Inter', 'sans-serif'],
+            },
         },
     },
     plugins: [],
