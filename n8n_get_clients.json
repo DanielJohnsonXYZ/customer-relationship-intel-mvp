@@ -1,0 +1,73 @@
+{
+    "name": "Get Clients (Relationship Intelligence)",
+    "nodes": [
+        {
+            "parameters": {
+                "path": "clients",
+                "responseMode": "responseNode",
+                "options": {}
+            },
+            "id": "webhook-node",
+            "name": "Webhook",
+            "type": "n8n-nodes-base.webhook",
+            "typeVersion": 1,
+            "position": [
+                460,
+                300
+            ],
+            "webhookId": "get-clients"
+        },
+        {
+            "parameters": {
+                "jsCode": "return [\n  {\n    json: [\n      { id: '1', name: \"Acme Corp\", status: \"At Risk\", sentiment: \"Frustrated\", lastContact: \"2h ago\" },\n      { id: '2', name: \"TechStart Inc\", status: \"Opportunity\", sentiment: \"Excited\", lastContact: \"5h ago\" },\n      { id: '3', name: \"Global Partners\", status: \"Healthy\", sentiment: \"Neutral\", lastContact: \"1d ago\" }\n    ]\n  }\n];"
+            },
+            "id": "mock-data",
+            "name": "Mock Data",
+            "type": "n8n-nodes-base.code",
+            "typeVersion": 1,
+            "position": [
+                680,
+                300
+            ]
+        },
+        {
+            "parameters": {
+                "respondWith": "json",
+                "responseBody": "={{ $json }}",
+                "options": {}
+            },
+            "id": "respond-node",
+            "name": "Respond to Webhook",
+            "type": "n8n-nodes-base.respondToWebhook",
+            "typeVersion": 1,
+            "position": [
+                900,
+                300
+            ]
+        }
+    ],
+    "connections": {
+        "Webhook": {
+            "main": [
+                [
+                    {
+                        "node": "Mock Data",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Mock Data": {
+            "main": [
+                [
+                    {
+                        "node": "Respond to Webhook",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        }
+    }
+}
